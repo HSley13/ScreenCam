@@ -9,11 +9,18 @@ PointerPlacement placePointer(PointD mouse, RectD target, double pointerHeightPo
     }
     placement.tip = PointD{(mouse.x - target.x) / target.width, (mouse.y - target.y) / target.height};
     placement.height = pointerHeightPoints / target.height;
-    // Only while the mouse is over the recorded area: on another monitor (e.g. the presenter
-    // view while the slides are recorded), it isn't part of this video.
+    // Only while the mouse is over the recorded area; on another monitor, see mirrorPointer().
     placement.visible = placement.tip.x >= 0.0 && placement.tip.x < 1.0 && placement.tip.y >= 0.0 &&
                         placement.tip.y < 1.0;
     return placement;
+}
+
+PointD mirrorPointer(PointD mouse, RectD from, RectD to) {
+    if (from.width <= 0.0 || from.height <= 0.0) {
+        return to.center();
+    }
+    return PointD{to.x + (mouse.x - from.x) / from.width * to.width,
+                  to.y + (mouse.y - from.y) / from.height * to.height};
 }
 
 }  // namespace screencam::core

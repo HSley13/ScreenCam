@@ -283,6 +283,30 @@ void testPointerPlacement() {
     CHECK(!placePointer(PointD{500.0, 500.0}, RectD{}).visible);        // no target
 }
 
+void testPointerMirroring() {
+    // Presenter view on a 1512 x 982 laptop, slides on a 1920 x 1080 monitor to its right.
+    const RectD laptop{0.0, 0.0, 1512.0, 982.0};
+    const RectD monitor{1512.0, 0.0, 1920.0, 1080.0};
+    const PointD middle = mirrorPointer(PointD{756.0, 491.0}, laptop, monitor);
+    CHECK(std::abs(middle.x - (1512.0 + 960.0)) < 1e-9);
+    CHECK(std::abs(middle.y - 540.0) < 1e-9);
+    CHECK(placePointer(middle, monitor).visible);
+
+    const PointD corner = mirrorPointer(PointD{0.0, 0.0}, laptop, monitor);
+    CHECK(std::abs(corner.x - 1512.0) < 1e-9);
+    CHECK(std::abs(corner.y) < 1e-9);
+
+    // Onto a region: the whole other screen maps onto just that area.
+    const RectD region{1612.0, 100.0, 800.0, 600.0};
+    const PointD quarter = mirrorPointer(PointD{378.0, 245.5}, laptop, region);
+    CHECK(std::abs(quarter.x - (1612.0 + 200.0)) < 1e-9);
+    CHECK(std::abs(quarter.y - (100.0 + 150.0)) < 1e-9);
+
+    const PointD fallback = mirrorPointer(PointD{10.0, 10.0}, RectD{}, monitor);  // unknown screen
+    CHECK(std::abs(fallback.x - (1512.0 + 960.0)) < 1e-9);
+    CHECK(std::abs(fallback.y - 540.0) < 1e-9);
+}
+
 }  // namespace
 
 int main() {
@@ -302,6 +326,7 @@ int main() {
     testTimeline();
     testWindowFilter();
     testPointerPlacement();
+    testPointerMirroring();
 
     if (g_failures == 0) {
         std::cout << "All core tests passed\n";
