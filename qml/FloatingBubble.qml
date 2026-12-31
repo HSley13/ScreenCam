@@ -1,8 +1,9 @@
 import QtQuick
 import QtQuick.Window
 
-// Your camera, floating above every app: drag it, scroll to resize. While recording, the
-// controls hang from it. Excluded from the screen recording (the camera is its own track).
+// Your camera, floating above every app: drag it, scroll to resize. Hover it to start a
+// recording or pick what to record; while recording, the controls hang from it. Excluded from
+// the screen recording (the camera is its own track).
 Window {
     id: win
 
@@ -23,9 +24,14 @@ Window {
                                  ? BubbleStyle.rectFor(referenceSize.width, referenceSize.height)
                                  : Qt.rect(0, 0, 0, 0)
     readonly property bool showControls: Recorder.busy
+    // Only on hover, so the bubble stays clean on screen; a short grace period lets the mouse
+    // travel from the bubble down to the pill.
+    readonly property bool showIdleControls: !Recorder.busy && !drag.active
+                                             && (hover.hovered || hoverGrace.running || idleControls.menuOpen)
+    readonly property Item shownControls: showControls ? controls : showIdleControls ? idleControls : null
     // Half over the bubble's bottom edge, half below.
-    readonly property real controlsOverhang: showControls ? controls.implicitHeight / 2 : 0
-    readonly property real contentWidth: Math.max(area.width, showControls ? controls.implicitWidth : 0)
+    readonly property real controlsOverhang: shownControls !== null ? shownControls.implicitHeight / 2 : 0
+    readonly property real contentWidth: Math.max(area.width, shownControls !== null ? shownControls.implicitWidth : 0)
 
     title: qsTr("ScreenCam Camera")
     width: contentWidth + 2 * padding
@@ -121,6 +127,16 @@ Window {
     HoverHandler {
         id: hover
         cursorShape: Qt.OpenHandCursor
+        onHoveredChanged: {
+            if (!hovered) {
+                hoverGrace.restart();
+            }
+        }
+    }
+
+    Timer {
+        id: hoverGrace
+        interval: 600
     }
 
     // The window manager moves the window (free to cross monitors); else we move it ourselves.
@@ -166,5 +182,13 @@ Window {
         anchors.horizontalCenter: view.horizontalCenter
         y: view.y + view.height - height / 2
         targetMaxWidth: 200
+    }
+
+    BubbleControls {
+        id: idleControls
+        visible: win.showIdleControls
+        anchors.horizontalCenter: view.horizontalCenter
+        y: view.y + view.height - height / 2
+        targetMaxWidth: 220
     }
 }

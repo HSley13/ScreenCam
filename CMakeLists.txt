@@ -162,6 +162,7 @@ if (SCREENCAM_BUILD_APP)
         src/app/WindowTools.cpp
         src/app/WindowTools.hpp)
     set(SCREENCAM_QML_FILES
+        qml/BubbleControls.qml
         qml/BubbleSection.qml
         qml/BubbleView.qml
         qml/CameraBubble.qml
