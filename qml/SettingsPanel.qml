@@ -126,7 +126,7 @@ Rectangle {
                         Layout.fillWidth: true
                         accent: RecordingSettings.region.width === 0
                         text: RecordingSettings.region.width > 0 ? qsTr("Select a different area…") : qsTr("Select area…")
-                        onClicked: panel.selectRegion()
+                        onClicked: regionPicker.open()
                     }
                 }
 
@@ -305,29 +305,8 @@ Rectangle {
         }
     }
 
-    function selectRegion() {
-        const screens = Devices.screens;
-        let entry = screens.length > 0 ? screens[0] : null;
-        for (let i = 0; i < screens.length; i++) {
-            if (screens[i].id === RecordingSettings.screenId) {
-                entry = screens[i];
-            }
-        }
-        if (entry === null) {
-            return;
-        }
-        regionSelectorComponent.createObject(null, {
-            screenId: entry.id,
-            screenGeometry: entry.geometry,
-            pixelRatio: entry.pixelRatio
-        }).show();
-    }
-
-    Component {
-        id: regionSelectorComponent
-        RegionSelector {
-            onClosing: destroy()
-        }
+    RegionPicker {
+        id: regionPicker
     }
 
     FolderDialog {

@@ -176,6 +176,7 @@ if (SCREENCAM_BUILD_APP)
         qml/Main.qml
         qml/RecordingControls.qml
         qml/RecordingsPopup.qml
+        qml/RegionPicker.qml
         qml/PreviewStage.qml
         qml/RegionSelector.qml
         qml/SettingsPanel.qml
