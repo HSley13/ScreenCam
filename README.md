@@ -12,8 +12,10 @@ Runs on macOS, Windows and Linux (C++20 · Qt 6 / QML · CMake).
 - Records a **whole screen, one app window, or a region** you draw — together with your camera.
 - Your camera floats on the desktop as a **bubble** you can drag anywhere (any monitor). Pick its
   shape, size, border and shadow.
-- **Pause / stop** right from the bubble while you record. A small tag shows what's being recorded.
-- The **mouse pointer** is always in the video, with an optional highlight to point things out.
+- Hover the bubble to **start** a recording or switch between **screen, window and area** without
+  the main window; **pause / stop** from it while you record. A small tag shows what's being recorded.
+- The **mouse pointer** is always in the video, with an optional highlight to point things out — even
+  while it's on another monitor (PowerPoint's presenter view), at the same spot of the recorded one.
 - ScreenCam's own windows never show up in the recording.
 - Afterwards, **edit** where the bubble sits over time, then **export** an MP4.
 
@@ -21,8 +23,10 @@ Runs on macOS, Windows and Linux (C++20 · Qt 6 / QML · CMake).
 
 ![Recording a presentation: the camera bubble with the timer, pause and stop](docs/images/recording.png)
 
-1. Choose what to record (screen, window or region), your camera and microphone.
-2. Press the red button (or **⌘⇧R** / **Ctrl+Shift+R**). ScreenCam steps aside.
+1. Choose what to record (screen, window or region), your camera and microphone — in the sidebar,
+   or by hovering the bubble.
+2. Press the red button, in the window or under the bubble (or **⌘⇧R** / **Ctrl+Shift+R**).
+   ScreenCam steps aside.
 3. Stop from the bubble. The editor opens with your recording.
 
 ## Editing

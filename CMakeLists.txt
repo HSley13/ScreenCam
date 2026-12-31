@@ -162,6 +162,7 @@ if (SCREENCAM_BUILD_APP)
         src/app/WindowTools.cpp
         src/app/WindowTools.hpp)
     set(SCREENCAM_QML_FILES
+        qml/BubbleControls.qml
         qml/BubbleSection.qml
         qml/BubbleView.qml
         qml/CameraBubble.qml
@@ -176,6 +177,7 @@ if (SCREENCAM_BUILD_APP)
         qml/Main.qml
         qml/RecordingControls.qml
         qml/RecordingsPopup.qml
+        qml/RegionPicker.qml
         qml/PreviewStage.qml
         qml/RegionSelector.qml
         qml/SettingsPanel.qml

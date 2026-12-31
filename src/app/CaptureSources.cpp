@@ -11,6 +11,7 @@
 #include <QCameraFormat>
 #include <QCoreApplication>
 #include <QCursor>
+#include <QGuiApplication>
 #include <QJSEngine>
 #include <QScreen>
 
@@ -452,23 +453,45 @@ QRect CaptureSources::pointerTargetBounds() const {
     return screen != nullptr ? screen->geometry() : QRect();
 }
 
+// What ends up in the video, on the desktop: unlike targetBounds(), all of a screen.
+QRect CaptureSources::recordedArea() const {
+    const RecordingSettings *settings = RecordingSettings::instance();
+    if (settings->captureTarget() == RecordingSettings::CaptureTarget::Region) {
+        const QScreen *screen = DeviceCatalog::findScreen(settings->screenId());
+        return screen != nullptr ? settings->region().translated(screen->geometry().topLeft()) : QRect();
+    }
+    return pointerTargetBounds();
+}
+
 PointerOverlay CaptureSources::pointerOverlay() const {
     PointerOverlay overlay;
     const RecordingSettings *settings = RecordingSettings::instance();
     if (!settings->showPointer()) {
         return overlay;
     }
-    overlay.arrow = !captureIncludesPointer();
+    auto toRect = [](const QRect &rect) {
+        return core::RectD{static_cast<double>(rect.x()), static_cast<double>(rect.y()),
+                           static_cast<double>(rect.width()), static_cast<double>(rect.height())};
+    };
+    const QPoint mouse = QCursor::pos();
+    core::PointD at{static_cast<double>(mouse.x()), static_cast<double>(mouse.y())};
+    bool mirrored = false;
+    if (settings->pointerFromOtherScreens()) {
+        const QRect recorded = recordedArea();
+        const QScreen *mouseScreen = QGuiApplication::screenAt(mouse);
+        if (!recorded.isEmpty() && mouseScreen != nullptr &&
+            mouseScreen != QGuiApplication::screenAt(recorded.center())) {
+            at = core::mirrorPointer(at, toRect(mouseScreen->geometry()), toRect(recorded));
+            mirrored = true;
+        }
+    }
+    // A pointer on another monitor is never in the capture, whatever the method.
+    overlay.arrow = mirrored || !captureIncludesPointer();
     overlay.highlight = settings->highlightPointer();
     if (!overlay.arrow && !overlay.highlight) {
         return overlay;
     }
-    const QRect bounds = pointerTargetBounds();
-    const QPoint mouse = QCursor::pos();
-    const core::PointerPlacement placement =
-        core::placePointer(core::PointD{static_cast<double>(mouse.x()), static_cast<double>(mouse.y())},
-                           core::RectD{static_cast<double>(bounds.x()), static_cast<double>(bounds.y()),
-                                       static_cast<double>(bounds.width()), static_cast<double>(bounds.height())});
+    const core::PointerPlacement placement = core::placePointer(at, toRect(pointerTargetBounds()));
     overlay.visible = placement.visible;
     overlay.tip = QPointF(placement.tip.x, placement.tip.y);
     overlay.height = placement.height;

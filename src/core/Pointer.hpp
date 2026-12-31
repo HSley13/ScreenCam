@@ -20,4 +20,8 @@ struct PointerPlacement {
 /// `mouse` and `target` (the captured screen or window) in the same desktop coordinates.
 PointerPlacement placePointer(PointD mouse, RectD target, double pointerHeightPoints = kPointerHeightPoints);
 
+/// The same relative spot in `to` as `mouse` is in `from`: the mouse on another monitor
+/// (the presenter view) still points at the recorded one (the slides).
+PointD mirrorPointer(PointD mouse, RectD from, RectD to);
+
 }  // namespace screencam::core

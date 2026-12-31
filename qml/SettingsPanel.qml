@@ -126,7 +126,7 @@ Rectangle {
                         Layout.fillWidth: true
                         accent: RecordingSettings.region.width === 0
                         text: RecordingSettings.region.width > 0 ? qsTr("Select a different area…") : qsTr("Select area…")
-                        onClicked: panel.selectRegion()
+                        onClicked: regionPicker.open()
                     }
                 }
 
@@ -255,6 +255,19 @@ Rectangle {
 
                 StyledSwitch {
                     Layout.fillWidth: true
+                    visible: RecordingSettings.showPointer
+                    text: qsTr("Follow pointer from other screens")
+                    checked: RecordingSettings.pointerFromOtherScreens
+                    onToggled: RecordingSettings.pointerFromOtherScreens = checked
+
+                    ToolTip.visible: hovered
+                    ToolTip.delay: 600
+                    ToolTip.text: qsTr("With the mouse on another monitor (like PowerPoint's presenter view), "
+                                       + "the pointer appears at the same spot in the recording.")
+                }
+
+                StyledSwitch {
+                    Layout.fillWidth: true
                     text: qsTr("Hide ScreenCam while recording")
                     checked: RecordingSettings.hideWindowWhileRecording
                     onToggled: RecordingSettings.hideWindowWhileRecording = checked
@@ -292,29 +305,8 @@ Rectangle {
         }
     }
 
-    function selectRegion() {
-        const screens = Devices.screens;
-        let entry = screens.length > 0 ? screens[0] : null;
-        for (let i = 0; i < screens.length; i++) {
-            if (screens[i].id === RecordingSettings.screenId) {
-                entry = screens[i];
-            }
-        }
-        if (entry === null) {
-            return;
-        }
-        regionSelectorComponent.createObject(null, {
-            screenId: entry.id,
-            screenGeometry: entry.geometry,
-            pixelRatio: entry.pixelRatio
-        }).show();
-    }
-
-    Component {
-        id: regionSelectorComponent
-        RegionSelector {
-            onClosing: destroy()
-        }
+    RegionPicker {
+        id: regionPicker
     }
 
     FolderDialog {

@@ -67,6 +67,7 @@ RecordingSettings::RecordingSettings(QObject *parent)
     m_hideWindowWhileRecording = m_store.value("hideWindow", m_hideWindowWhileRecording).toBool();
     m_showPointer = m_store.value("showPointer", m_showPointer).toBool();
     m_highlightPointer = m_store.value("highlightPointer", m_highlightPointer).toBool();
+    m_pointerFromOtherScreens = m_store.value("pointerFromOtherScreens", m_pointerFromOtherScreens).toBool();
     m_outputFolder = m_store.value("outputFolder", defaultOutputFolder()).toString();
 }
 
@@ -122,6 +123,11 @@ void RecordingSettings::setShowPointer(bool show) {
 
 void RecordingSettings::setHighlightPointer(bool highlight) {
     assign(m_highlightPointer, highlight, "highlightPointer", &RecordingSettings::highlightPointerChanged);
+}
+
+void RecordingSettings::setPointerFromOtherScreens(bool follow) {
+    assign(m_pointerFromOtherScreens, follow, "pointerFromOtherScreens",
+           &RecordingSettings::pointerFromOtherScreensChanged);
 }
 
 QUrl RecordingSettings::outputFolderUrl() const {
