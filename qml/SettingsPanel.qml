@@ -255,6 +255,19 @@ Rectangle {
 
                 StyledSwitch {
                     Layout.fillWidth: true
+                    visible: RecordingSettings.showPointer
+                    text: qsTr("Follow pointer from other screens")
+                    checked: RecordingSettings.pointerFromOtherScreens
+                    onToggled: RecordingSettings.pointerFromOtherScreens = checked
+
+                    ToolTip.visible: hovered
+                    ToolTip.delay: 600
+                    ToolTip.text: qsTr("With the mouse on another monitor (like PowerPoint's presenter view), "
+                                       + "the pointer appears at the same spot in the recording.")
+                }
+
+                StyledSwitch {
+                    Layout.fillWidth: true
                     text: qsTr("Hide ScreenCam while recording")
                     checked: RecordingSettings.hideWindowWhileRecording
                     onToggled: RecordingSettings.hideWindowWhileRecording = checked

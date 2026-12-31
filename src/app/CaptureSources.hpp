@@ -84,7 +84,8 @@ public:
     /// On the desktop, for the tag that names it. A screen's usable area (so the tag isn't
     /// under the menu bar or Dock); empty for a minimized or closed window.
     Q_INVOKABLE QRect targetBounds() const;
-    /// When the capture already shows the pointer, only the highlight halo is added.
+    /// When the capture already shows the pointer, only the highlight halo is added. A mouse on
+    /// another monitor is mirrored onto the recorded area (pointerFromOtherScreens).
     PointerOverlay pointerOverlay() const;
     /// A recording starts with these: ScreenCaptureKit only sends a picture when something
     /// changes, so a still screen would otherwise give it nothing to show.
@@ -125,6 +126,7 @@ private:
     void setScreenError(const QString &error);
     bool captureIncludesPointer() const;
     QRect pointerTargetBounds() const;
+    QRect recordedArea() const;
     void setCameraError(const QString &error);
 
     QMediaCaptureSession m_screenSession;

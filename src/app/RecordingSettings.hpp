@@ -29,6 +29,9 @@ class RecordingSettings : public QObject {
                    hideWindowWhileRecordingChanged)
     Q_PROPERTY(bool showPointer READ showPointer WRITE setShowPointer NOTIFY showPointerChanged)
     Q_PROPERTY(bool highlightPointer READ highlightPointer WRITE setHighlightPointer NOTIFY highlightPointerChanged)
+    // The mouse on another monitor (the presenter view) is drawn at the same spot of the recorded one.
+    Q_PROPERTY(bool pointerFromOtherScreens READ pointerFromOtherScreens WRITE setPointerFromOtherScreens NOTIFY
+                   pointerFromOtherScreensChanged)
     Q_PROPERTY(QString outputFolder READ outputFolder NOTIFY outputFolderChanged)
     Q_PROPERTY(QUrl outputFolderUrl READ outputFolderUrl WRITE setOutputFolderUrl NOTIFY outputFolderChanged)
 
@@ -65,6 +68,8 @@ public:
     void setShowPointer(bool show);
     bool highlightPointer() const { return m_highlightPointer; }
     void setHighlightPointer(bool highlight);
+    bool pointerFromOtherScreens() const { return m_pointerFromOtherScreens; }
+    void setPointerFromOtherScreens(bool follow);
     QString outputFolder() const { return m_outputFolder; }
     QUrl outputFolderUrl() const;
     void setOutputFolderUrl(const QUrl &url);
@@ -85,6 +90,7 @@ signals:
     void hideWindowWhileRecordingChanged();
     void showPointerChanged();
     void highlightPointerChanged();
+    void pointerFromOtherScreensChanged();
     void outputFolderChanged();
 
 private:
@@ -106,5 +112,6 @@ private:
     bool m_hideWindowWhileRecording = true;
     bool m_showPointer = true;
     bool m_highlightPointer = false;
+    bool m_pointerFromOtherScreens = true;
     QString m_outputFolder;
 };
